@@ -1,15 +1,13 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
-import node from '@astrojs/node';
+import vercel from '@astrojs/vercel';
 
 import tailwind from '@astrojs/tailwind';
 
 // https://astro.build/config
 export default defineConfig({
   output: 'server',
-  adapter: node({
-    mode: 'standalone',
-  }),
+  adapter: vercel(),
   integrations: [react(), tailwind()],
   devToolbar: {
     enabled: false
@@ -17,14 +15,14 @@ export default defineConfig({
   vite: {
     ssr: {
       noExternal: [],
-      external: ["react-router-dom", "react-router"],
+      external: [],
     },
     resolve: {
       conditions: ['import', 'module', 'browser', 'default'],
       mainFields: ['module', 'main'],
     },
     optimizeDeps: {
-      include: ['react-router-dom', 'react-router'],
+      include: [],
     },
   },
 });
